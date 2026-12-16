@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Story ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink: #e58aaa;
+  --deep: #bd5b80;
+  --cream: #fffaf6;
+  --ink: #624456;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: linear-gradient(145deg, #fff5ee, #ffe9f1, #f0eaff);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+.container {
+  max-width: 780px;
+  margin: auto;
+  padding: 22px 18px 55px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+h1, h2, h3 { font-family: 'Playfair Display', serif; }
+h1 {
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  color: #b84e78;
+  line-height: 1.15;
+}
+h2 { color: #bd5d81; font-size: 2rem; margin-bottom: 16px; }
+h3 { color: #b84e78; font-size: 1.3rem; }
+p { font-size: 1rem; line-height: 1.85; color: #725666; }
+.eyebrow {
+  font-size: .7rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #b66d88;
+  margin-bottom: 12px;
+}
+.hero {
+  min-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 0;
+}
+.hero-icon { font-size: 65px; animation: beat 1.5s infinite; margin-bottom: 22px; }
+@keyframes beat { 50% { transform: scale(1.16); } }
+.hero p { max-width: 480px; margin-top: 18px; }
+button {
+  border: 0;
+  border-radius: 35px;
+  padding: 14px 24px;
+  margin-top: 24px;
+  background: linear-gradient(120deg, #e98ba9, #c66c99);
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px #d88ba94a;
+  transition: transform .25s, box-shadow .25s;
+}
+button:hover { transform: translateY(-3px); box-shadow: 0 11px 24px #d88ba966; }
+button:focus-visible { outline: 3px solid #9e4c70; outline-offset: 4px; }
+.section {
+  display: none;
+  margin: 28px 0;
+  padding: 28px 21px;
+  background: #ffffffc9;
+  border: 1px solid white;
+  border-radius: 25px;
+  box-shadow: 0 12px 35px #9d64831a;
+  animation: appear .7s ease;
+  scroll-margin-top: 18px;
+}
+.section.visible { display: block; }
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.divider { color: #e28ba9; font-size: 23px; margin: 20px 0; }
+.small { font-size: .8rem; color: #a77b91; }
+.quote {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: #b85d80;
+  font-size: 1.35rem;
+  line-height: 1.6;
+  padding: 15px 4px;
+}
+.letter {
+  background: #fffaf7;
+  border: 1px dashed #e7a0b8;
+  border-radius: 18px;
+  padding: 22px;
+  margin-top: 20px;
+  text-align: left;
+}
+.letter p { margin-bottom: 15px; }
+.letter p:last-child { margin-bottom: 0; }
+.memory-grid { display: grid; gap: 20px; margin-top: 24px; }
+.memory {
+  background: #fffaf7;
+  padding: 12px;
+  border-radius: 19px;
+  box-shadow: 0 5px 20px #b56b8717;
+  text-align: left;
+}
+.memory:nth-child(even) { transform: rotate(.5deg); }
+.memory:nth-child(odd) { transform: rotate(-.5deg); }
+.memory h3 { margin: 12px 6px 5px; }
+.memory p { font-size: .9rem; margin: 0 6px 7px; }
+.photo {
+  height: 220px;
+  width: 100%;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #f8dce8, #eee4ff);
+  overflow: hidden;
+}
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 13px;
+}
+.dual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 23px 0;
+}
+.committee {
+  border-radius: 18px;
+  padding: 19px 10px;
+  background: #fff1f5;
+  border: 1px solid #f5d5e1;
+}
+.committee:nth-child(2) { background: #f2edff; border-color: #ded4fa; }
+.committee .emoji { font-size: 35px; margin-bottom: 8px; }
+.committee h3 { font-size: 1.05rem; }
+.committee p { font-size: .8rem; margin-top: 5px; }
+.shared-photo { margin-top: 20px; }
+.shared-photo .photo { height: 280px; }
+.secret {
+  display: none;
+  margin-top: 20px;
+  padding: 23px;
+  border-radius: 18px;
+  background: #fff0f5;
+}
+.secret.show { display: block; animation: appear .6s; }
+.final-heart { font-size: 60px; margin: 15px; }
+footer { padding: 35px 0 5px; color: #b66d88; font-size: .85rem; }
+.floating {
+  position: fixed;
+  bottom: -30px;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .65;
+  animation: floatup 8s linear forwards;
+}
+@keyframes floatup {
+  to { transform: translateY(-110vh) rotate(30deg); opacity: 0; }
+}
+@media (min-width: 620px) {
+  .memory-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .section { padding: 24px 16px; }
+  .photo { height: 190px; }
+  .shared-photo .photo { height: 230px; }
+  .dual { gap: 8px; }
+  .committee { padding: 16px 7px; }
+  .committee h3 { font-size: .95rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <!-- OPENING -->
+  <section class="hero">
+    <div class="hero-icon">💌</div>
+    <div class="eyebrow">A little surprise from your girl</div>
+    <h1>Hey, Thangooo!</h1>
+    <p>
+      I made a tiny corner of the internet just for you.
+      So sit back, take your time and open it with a smile. 🤭
+    </p>
+    <button type="button" onclick="reveal('welcome')">Open your surprise ♡</button>
+  </section>
+
+  <!-- WELCOME -->
+  <section class="section" id="welcome">
+    <div class="eyebrow">Welcome to our little world</div>
+    <h2>This one's all about you. ❤️</h2>
+    <p>
+      I wanted to put together some memories, a few things
+      I've always wanted to tell you, and a little reminder
+      of how special you are to me.
+    </p>
+    <div class="divider">✿ ♡ ✿</div>
+    <button type="button" onclick="reveal('journey')">Let's see your journey 📸</button>
+  </section>
+
+  <!-- HIS JOURNEY -->
+  <section class="section" id="journey">
+    <div class="eyebrow">The chapters of you</div>
+    <h2>Our journey ❤️</h2>
+    <p>
+      So many events, responsibilities, people and memories.
+      Look at all the chapters you've been part of!
+    </p>
+
+    <div class="memory-grid">
+      <div class="memory">
+        <div class="photo">
+          <img src="volunteers.jpeg" alt="Gravitas and Riviera volunteer memory" loading="lazy">
+        </div>
+        <h3>The Volunteer Days</h3>
+        <p>Gravitas &amp; Riviera</p>
+        <p>
+          Where it all began. New experiences, new people,
+          event chaos and memories worth keeping. Though back then,
+          we didn't spend much time together or talk... 🥹
+        </p>
+      </div>
+
+      <div class="memory">
+        <div class="photo">
+          <img src="gravitas-coord.jpeg" alt="Gravitas coordinator memory" loading="lazy">
+        </div>
+        <h3>Gravitas Coordinator</h3>
+        <p>
+          Another chapter, more responsibilities, and another
+          experience to look back on proudly. This was when we
+          gradually started talkingg... ehhhh 🤭
+        </p>
+      </div>
+
+      <div class="memory">
+        <div class="photo">
+          <img src="riviera-coord.jpeg" alt="Riviera coordinator memory" loading="lazy">
+        </div>
+        <h3>Riviera Coordinator</h3>
+        <p>
+          Another event, another bunch of stories. And you kept
+          making memories along the way. I only wish we had got
+          to spend a little more time togetherrr. 🥹
+        </p>
+      </div>
+
+      <div class="memory">
+        <div class="photo">
+          <img src="gravitas-manager.jpeg" alt="Gravitas manager memory" loading="lazy">
+        </div>
+        <h3>Gravitas Manager</h3>
+        <p>
+          One more special chapter in your college journey.
+          I hope you always look back at it with a smile.
+          I'm so proud of you, thangoo. ❤️
+        </p>
+      </div>
+    </div>
+
+    <div class="divider">♡</div>
+    <p class="quote">
+      "We have collected so many memories.
+      I hope you know how lovely that is."
+    </p>
+    <button type="button" onclick="reveal('ours')">But wait... there's an us story too 💗</button>
+  </section>
+
+  <!-- TWO COMMITTEES -->
+  <section class="section" id="ours">
+    <div class="eyebrow">My favourite part of the story</div>
+    <h2>Two committees, one story. ❤️</h2>
+    <p>Remember how it was always us, just in two adjacent committees?</p>
+
+    <div class="dual">
+      <div class="committee">
+        <div class="emoji">🌷</div>
+        <h3>Guest Care</h3>
+        <p>Me, doing my little bit of event chaos!</p>
+      </div>
+      <div class="committee">
+        <div class="emoji">✨</div>
+        <h3>Registration &amp; Reception</h3>
+        <p>You, handling your side of the madness!</p>
+      </div>
+    </div>
+
+    <p>Different committees, different responsibilities, but always close by.</p>
+    <p style="margin-top:14px">
+      Between the busy desks, random conversations, seeing each other
+      in between work and all those little moments, we somehow made
+      our own memories inside all that fest chaos.
+    </p>
+    <p style="margin-top:14px">
+      We were both experiencing college fests from different sides,
+      but we got to share so much of that journey together.
+    </p>
+
+    <div class="shared-photo">
+      <div class="photo">
+        <img src="us-together.jpeg" alt="A favourite picture of us together" loading="lazy">
+      </div>
+    </div>
+
+    <div class="divider">♡ ♡ ♡</div>
+    <p class="quote">
+      "Different committees. Same memories.
+      My favourite person."
+    </p>
+    <button type="button" onclick="reveal('letter')">Now, can I tell you something? 🫂</button>
+  </section>
+
+  <!-- HEARTFELT LETTER -->
+  <section class="section" id="letter">
+    <div class="eyebrow">Something from my heart</div>
+    <h2>Come here, thangoo. 🫂</h2>
+
+    <div class="letter">
+      <p>My dearest kutti paiyan,</p>
+      <p>
+        I know how much you wanted to become an organizer.
+        I know you had imagined it, looked forward to it
+        and genuinely wanted to experience everything
+        that came with it.
+      </p>
+      <p>
+        And I know how disappointing it feels when you believe
+        you weren't given a fair chance. Especially because this
+        is our final college fest and there isn't another year
+        waiting for us.
+      </p>
+      <p>
+        I wish things had turned out differently. I won't tell you
+        to stop feeling sad or pretend that it doesn't matter.
+        It mattered to you, and that's enough reason for me to
+        understand why it hurts.
+      </p>
+      <p>
+        But please don't let one decision make you question
+        everything you've done or everything you're capable of.
+        A selection result cannot measure your dedication,
+        your effort or your worth.
+      </p>
+      <p>
+        I have seen you through these experiences. I have seen
+        how much you care, and I am genuinely proud of the person
+        you are.
+      </p>
+      <p>You don't have to be okay immediately. Just don't forget to be kind to yourself, okay?</p>
+      <p>Love you, my boy. Always. ❤️</p>
+    </div>
+
+    <button type="button" onclick="reveal('finalfest')">One more thing about us 💞</button>
+  </section>
+
+  <!-- FINAL FEST -->
+  <section class="section" id="finalfest">
+    <div class="eyebrow">Our last college fest chapter</div>
+    <h2>Let's make it beautiful. 🌸</h2>
+    <p>I had my own little dream too, and I'm still waiting to know how things will turn out for me.</p>
+    <p style="margin-top:14px">
+      But whatever happens, I don't want us to spend our final fest
+      thinking only about what could have been.
+    </p>
+    <p style="margin-top:14px">
+      I want the random pictures, the silly laughs, the people we love,
+      the food breaks, the little conversations, the chaos and all
+      those moments we'll miss when college is over.
+    </p>
+    <p style="margin-top:14px">
+      I want us to enjoy this last chapter. Not because everything
+      went perfectly, but because we were there, together.
+    </p>
+    <div class="divider">🌷</div>
+    <p class="quote">
+      "One final chapter. A thousand little memories
+      waiting to happen."
+    </p>
+    <button type="button" onclick="reveal('secret')">There's a tiny surprise left... 👀</button>
+  </section>
+
+  <!-- SECRET MESSAGE -->
+  <section class="section" id="secret">
+    <div class="eyebrow">A little secret</div>
+    <h2>For my favourite human 🤭</h2>
+    <p>Tap below. Don't be impatient!</p>
+    <button type="button" onclick="showSecret()">Open my secret message 💌</button>
+
+    <div class="secret" id="secretMessage">
+      <div class="final-heart">🥹❤️</div>
+      <h2>It's you. Always you.</h2>
+      <p>
+        Out of all the things I want to remember about college,
+        having you beside me is one of my favourite parts.
+      </p>
+      <p style="margin-top:12px">I wouldn't trade our little story for anything.</p>
+    </div>
+
+    <button type="button" onclick="reveal('ending')">One last thing, my love... ♡</button>
+  </section>
+
+  <!-- ENDING -->
+  <section class="section" id="ending">
+    <div class="final-heart">🫂</div>
+    <div class="eyebrow">Always your girl</div>
+    <h1>My favourite person.</h1>
+    <p style="margin-top:22px">
+      I can't promise everything will always go our way.
+      But I'll keep cheering for you, laughing with you,
+      annoying you, making memories with you and loving you.
+    </p>
+    <p style="margin-top:15px">
+      So take a deep breath, kutti paiyan.
+      There's still so much happiness waiting for us.
+    </p>
+    <div class="divider">♡ ♡ ♡</div>
+    <p class="quote">
+      "You are loved, appreciated and never alone
+      in this little journey."
+    </p>
+    <h2 style="margin-top:22px">I love you, Thangooo! ❤️</h2>
+    <p class="small">Made with all my love, just for you.</p>
+  </section>
+
+  <footer>Our memories. Our story. Our little world. ♡</footer>
+</div>
+
+<script>
+function reveal(id) {
+  const section = document.getElementById(id);
+  if (!section) return;
+
+  section.classList.add('visible');
+  window.setTimeout(() => {
+    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+function showSecret() {
+  const message = document.getElementById('secretMessage');
+  message.classList.add('show');
+  window.setTimeout(() => {
+    message.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, 100);
+}
+
+const symbols = ['♡', '✦', '♥', '✿', '✨'];
+
+function createFloating() {
+  const item = document.createElement('div');
+  item.className = 'floating';
+  item.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+  item.style.left = Math.random() * 100 + 'vw';
+  item.style.fontSize = (14 + Math.random() * 16) + 'px';
+  item.style.color = '#d889a6';
+  item.style.animationDuration = (6 + Math.random() * 5) + 's';
+  document.body.appendChild(item);
+  window.setTimeout(() => item.remove(), 11000);
+}
+
+window.setInterval(createFloating, 850);
+</script>
+</body>
+</html>
