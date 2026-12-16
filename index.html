@@ -164,7 +164,10 @@ button:focus-visible { outline: 3px solid #9e4c70; outline-offset: 4px; }
 .committee h3 { font-size: 1.05rem; }
 .committee p { font-size: .8rem; margin-top: 5px; }
 .shared-photo { margin-top: 20px; }
-.shared-photo .photo { height: 280px; }
+.shared-photo .photo {
+  aspect-ratio: 4 / 3;
+  height: auto;
+}
 .secret {
   display: none;
   margin-top: 20px;
@@ -191,8 +194,8 @@ footer { padding: 35px 0 5px; color: #b66d88; font-size: .85rem; }
 }
 @media (max-width: 480px) {
   .section { padding: 24px 16px; }
-  .photo { height: 190px; }
-  .shared-photo .photo { height: 230px; }
+  .photo { aspect-ratio: 4 / 3; height: auto; }
+  .shared-photo .photo { aspect-ratio: 4 / 3; height: auto; }
   .dual { gap: 8px; }
   .committee { padding: 16px 7px; }
   .committee h3 { font-size: .95rem; }
