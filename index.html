@@ -130,11 +130,21 @@ button:focus-visible { outline: 3px solid #9e4c70; outline-offset: 4px; }
   background: linear-gradient(135deg, #f8dce8, #eee4ff);
   overflow: hidden;
 }
+.photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  border-radius: 13px;
+  background: #fff8fb;
+  overflow: hidden;
+}
+
 .photo img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
   border-radius: 13px;
 }
 .dual {
